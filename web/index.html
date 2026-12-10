@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon steel corrosion assistant</title>
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #dde2ea; --bg: #f6f7f9; --card: #ffffff;
+    --accent: #1f5f8b; --accent-soft: #e6f0f7; --ok: #1e7a46; --warn: #a15c00; --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  p { margin: 0 0 10px; }
+  .lead { color: var(--muted); max-width: 820px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px; align-items: start; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  textarea { width: 100%; min-height: 96px; padding: 10px; font: inherit; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+  .examples { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .examples button { text-align: left; background: var(--accent-soft); color: var(--ink); border-color: transparent; font-size: 13.5px; padding: 6px 10px; }
+  .status { font-size: 13.5px; color: var(--muted); }
+  .status.ok { color: var(--ok); } .status.warn { color: var(--warn); } .status.bad { color: var(--bad); }
+  progress { width: 100%; height: 10px; margin-top: 8px; }
+  .sheet { white-space: pre-wrap; font-size: 14.5px; min-height: 140px; }
+  .sheet.empty { color: var(--muted); }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; color: var(--accent); }
+  pre.trace { white-space: pre-wrap; word-break: break-word; background: var(--bg); border-radius: 8px; padding: 10px; font-size: 12.5px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 10px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  footer { margin-top: 26px; font-size: 13px; color: var(--muted); }
+  a { color: var(--accent); }
+  label.check { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Carbon steel corrosion assistant</h1>
+  <p class="lead">Describe a site in plain words, in English or Spanish. <b>Qwen3-0.6B reads</b> the message and proposes the inputs;
+  <b>code decides</b>: a guard keeps only values that are really in your message, documented rules fill in what is missing
+  (ERA5 climate, nearby measured sites, ISO 9223 pollution levels), and two methods estimate the first-year corrosion of
+  carbon steel, a random forest and the ISO 9223 dose-response function. Everything runs in your browser.</p>
+
+  <div class="card">
+    <h2>1. Load the language model</h2>
+    <p class="status" id="data-status">Loading the corrosion model…</p>
+    <div class="row">
+      <button id="load">Load Qwen3-0.6B (about 600 MB, only the first time)</button>
+      <span class="status" id="qwen-status">Not loaded. The download is cached by the browser for the next visits.</span>
+    </div>
+    <progress id="progress" value="0" max="100" hidden></progress>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>2. Your site</h2>
+      <textarea id="message" placeholder="Example: steel tank 200 m from the sea in Limón, humidity 86 %"></textarea>
+      <label class="check"><input type="checkbox" id="friendly"> Let Qwen reword the answer (numbers are still checked)</label>
+      <div class="row">
+        <button id="ask" disabled>Estimate</button>
+        <span class="status" id="ask-status"></span>
+      </div>
+      <div class="examples" id="examples"></div>
+    </div>
+    <div class="card">
+      <h2>Answer</h2>
+      <div class="sheet empty" id="sheet">The fact sheet appears here: both estimates, a likely and a wide range, the inputs used and where each one came from.</div>
+      <details>
+        <summary>What Qwen extracted and what the guard removed</summary>
+        <pre class="trace" id="trace">(nothing yet)</pre>
+      </details>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Test it yourself: the 20-message evaluation</h2>
+    <p class="status">The same 20 hand-written messages as in the project notebook, each with the JSON we expect (7 fields, 140 slots).
+    Each slot is scored twice: on Qwen's raw JSON and after the guard. Takes about 2 to 6 minutes, depending on your computer.</p>
+    <div class="row">
+      <button id="evaluate" class="secondary" disabled>Run the evaluation</button>
+      <span class="status" id="eval-status"></span>
+    </div>
+    <div id="eval-out"></div>
+  </div>
+
+  <div class="card">
+    <h2>About the numbers</h2>
+    <p>On independent test sites, neither method transfers well: both are typically off by a factor of about 3, and all methods
+    underestimate the most corrosive sites (class CX) by 7 to 10 times. The ISO 9223 formula was slightly <i>more</i> accurate than
+    the random forest at new sites (RMSE 0.47 vs 0.51 in log10). The ranges shown here use margins measured on those independent sites.
+    Use the answer as a screening, not as a design value.</p>
+    <p>In the project notebook (Qwen3-0.6B in full precision on a CPU server), Qwen alone got 90.7 % of the 140 slots right and invented 9 values;
+    with the guard, 97.1 % and none invented. This page runs a 4-bit or 8-bit version of the same model, so its own result can differ: run the evaluation above to see it.</p>
+  </div>
+
+  <footer>
+    Course project, Costa Rica Big Data School 2026 (<i>From Tokens to Inference</i>). ·
+    <a href="https://huggingface.co/plasmallan/carbon-steel-corrosion-rf" target="_blank" rel="noopener">Model card</a> ·
+    <a href="https://gitlab.com/plasmallan/carbon-steel-corrosion-assistant" target="_blank" rel="noopener">Project repository</a> ·
+    Language model: <a href="https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX" target="_blank" rel="noopener">Qwen3-0.6B (ONNX)</a> with transformers.js ·
+    Climate: Open-Meteo (ERA5).
+  </footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

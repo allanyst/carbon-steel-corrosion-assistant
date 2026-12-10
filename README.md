@@ -2,8 +2,8 @@
 
 Course project for the Costa Rica Big Data School 2026, *From Tokens to Inference* (capstone hackathon).
 
-- **Model on Hugging Face:** [plasmallan/carbon-steel-corrosion-rf](https://huggingface.co/plasmallan/carbon-steel-corrosion-rf) (model card with the full evaluation)
-- **App:** a Gradio interface in `app/` (see *How to run*). Hosting Gradio apps on Hugging Face Spaces now requires a PRO subscription, so the app runs locally or on a JupyterHub server.
+- **Try it in your browser:** [Corrosion Assistant on Hugging Face Spaces](https://huggingface.co/spaces/plasmallan/corrosion-assistant). A static page: Qwen3-0.6B runs in the visitor's browser with transformers.js (about 600 MB, downloaded once), so it needs no server.
+- **Model:** [plasmallan/carbon-steel-corrosion-rf](https://huggingface.co/plasmallan/carbon-steel-corrosion-rf) (model card with the full evaluation).
 
 ## The two questions
 
@@ -33,6 +33,8 @@ Course project for the Costa Rica Big Data School 2026, *From Tokens to Inferenc
 | wrong | 3 | **0** |
 | missed | 1 | 4 |
 
+In the browser version (Qwen3-0.6B quantized to 4 bits, on WebGPU) the same 140 slots gave 92.1 % for Qwen alone (6 invented) and 96.4 % with the guard (0 invented, 1 wrong: "Liberia city" for "Liberia"). Anyone can rerun this test on the Space.
+
 Missing inputs are filled by documented rules (ERA5 climate at the place, the nearest measured site, ISO 9223 pollution levels), each with a range and a source, and the answer gives both the model and the formula, a likely (50 %) and a wide (90 %) range, and what to measure (ISO 9225) to narrow it.
 
 ## Repository map
@@ -42,7 +44,8 @@ Missing inputs are filled by documented rules (ERA5 climate at the place, the ne
 | `FinalProject_ML.ipynb` | Data checks, ISO 9223 baseline, site-grouped CV, independent test, error by class, conformal intervals, Costa Rica case, export of `corrosion_model.joblib` |
 | `FinalProject_Chatbot.ipynb` | Qwen3-0.6B extraction, guard, gap filling, prediction with scenarios, fact sheet, evaluation on 20 messages |
 | `corrosion_model.joblib` | The exported model, margins and measured-site table (also on Hugging Face) |
-| `app/` | The app: `app.py` (Gradio interface, ready for a Hugging Face Space) and `corrosion_assistant.py` (the chatbot code as a module) |
+| `web/` | The static app published on Hugging Face Spaces: `index.html`, `app.js` (transformers.js), `logic.js` (a line-by-line JavaScript port of the chatbot code, with identical outputs on 22 test cases) and `data/` (the random forest exported to JSON, checked against scikit-learn on 200 inputs) |
+| `app/` | The same assistant as a Gradio app (`app.py` and `corrosion_assistant.py`); Gradio Spaces need a PRO subscription, so it runs locally or on a JupyterHub server |
 | `data/` | The harmonised dataset (Nguyen 2026, CC BY 4.0) and `ATTRIBUTION.md` |
 | `requirements.txt` | Package versions used to run the notebooks |
 
@@ -51,10 +54,11 @@ Missing inputs are filled by documented rules (ERA5 climate at the place, the ne
 ```bash
 pip install -r requirements.txt
 jupyter lab                      # run FinalProject_ML.ipynb first (it writes corrosion_model.joblib), then FinalProject_Chatbot.ipynb
-cd app && pip install -r requirements.txt gradio && python app.py   # the app, at http://127.0.0.1:7860
+cd web && python -m http.server 8000   # the static app, at http://localhost:8000 (Chrome, Edge or Brave)
+cd app && pip install -r requirements.txt gradio && python app.py   # the Gradio app, at http://127.0.0.1:7860
 ```
 
-The app uses `corrosion_model.joblib` from the repository root (or downloads it from Hugging Face) and downloads Qwen3-0.6B on first start, unless `QWEN_DIR` points to a local copy. On a remote server such as TACC's JupyterHub, `GRADIO_SHARE=1` makes Gradio print a temporary public link for a demo:
+The Gradio app uses `corrosion_model.joblib` from the repository root (or downloads it from Hugging Face) and downloads Qwen3-0.6B on first start, unless `QWEN_DIR` points to a local copy. On a remote server such as TACC's JupyterHub, `GRADIO_SHARE=1` makes Gradio print a temporary public link for a demo:
 
 ```bash
 cd app
@@ -69,7 +73,7 @@ The harmonised dataset is by T.-T. Nguyen (BRIDGE Research Group, University of 
 
 ## License
 
-Code (notebooks and `app/`): MIT, see `LICENSE`. Data in `data/`: CC BY 4.0, by their authors. The model file is derived from those data and is shared under CC BY 4.0.
+Code (notebooks, `app/` and `web/`): MIT, see `LICENSE`. Data in `data/`: CC BY 4.0, by their authors. The model file and `web/data/` are derived from those data and are shared under CC BY 4.0.
 
 ## Author
 
