@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .env
 token
+
+# LoRA training outputs (the adapter is on Hugging Face)
+lora/out/
