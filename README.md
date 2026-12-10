@@ -1,0 +1,76 @@
+# Predicting first-year carbon steel corrosion, and asking for it in plain words
+
+Course project for the Costa Rica Big Data School 2026, *From Tokens to Inference* (capstone hackathon).
+
+- **Model on Hugging Face:** [plasmallan/carbon-steel-corrosion-rf](https://huggingface.co/plasmallan/carbon-steel-corrosion-rf) (model card with the full evaluation)
+- **App:** a Gradio interface in `app/` (see *How to run*). Hosting Gradio apps on Hugging Face Spaces now requires a PRO subscription, so the app runs locally or on a JupyterHub server.
+
+## The two questions
+
+1. **Machine learning:** can a flexible model beat the ISO 9223:2012 dose-response function at predicting the first-year corrosion of carbon steel **at sites it has never seen**, using the same four inputs (temperature, relative humidity, SO₂ and chloride deposition)?
+2. **Language model:** can Qwen3-0.6B, running on 3 CPU cores, turn an engineer's plain-language description of a site into those inputs **without inventing values**, so that the prediction and its uncertainty can be given as advice?
+
+## Answers
+
+**1. No.** Cross-validation grouped by site said yes; the independent test, scored once, said no.
+
+| Method | CV RMSE (log10) | Independent RMSE, tier A/B, n = 83 | Typical factor |
+|---|---|---|---|
+| ISO 9223 formula | 0.247 | **0.469** | ×/÷ 2.9 |
+| Gradient boosting, all ERA5 covariates | **0.217** | 0.486 | ×/÷ 3.1 |
+| Random forest, ISO inputs (used by the app) | 0.227 | 0.505 | ×/÷ 3.2 |
+| Training median | 0.359 | 0.531 | ×/÷ 3.4 |
+
+- The standard is good enough in **C3**; every method overestimates **C2** (about 1.7 times) and underestimates **CX** by 7 to 10 times (only 2 CX records out of 617 in training).
+- 90 % intervals calibrated on the training sites covered only 60 to 70 % of the independent records, for the models and for the formula alike: a shift between data sets, not overfitting. Margins recalibrated on the independent records are ×/÷ 1.7 to 2.0 (50 %) and ×/÷ 7 to 9 (90 %).
+
+**2. Yes, with a guard.** "Qwen reads, Python decides": Qwen proposes a JSON, and a guard keeps a value only if the message supports it (the number is written in a phrase that names its quantity, a distance has its unit, an environment label has a supporting word, the place appears in the message).
+
+| 20 messages × 7 fields = 140 slots | Qwen alone | Qwen + guard |
+|---|---|---|
+| correct | 127 (90.7 %) | **136 (97.1 %)** |
+| invented | 9 | **0** |
+| wrong | 3 | **0** |
+| missed | 1 | 4 |
+
+Missing inputs are filled by documented rules (ERA5 climate at the place, the nearest measured site, ISO 9223 pollution levels), each with a range and a source, and the answer gives both the model and the formula, a likely (50 %) and a wide (90 %) range, and what to measure (ISO 9225) to narrow it.
+
+## Repository map
+
+| Path | What it is |
+|---|---|
+| `FinalProject_ML.ipynb` | Data checks, ISO 9223 baseline, site-grouped CV, independent test, error by class, conformal intervals, Costa Rica case, export of `corrosion_model.joblib` |
+| `FinalProject_Chatbot.ipynb` | Qwen3-0.6B extraction, guard, gap filling, prediction with scenarios, fact sheet, evaluation on 20 messages |
+| `corrosion_model.joblib` | The exported model, margins and measured-site table (also on Hugging Face) |
+| `app/` | The app: `app.py` (Gradio interface, ready for a Hugging Face Space) and `corrosion_assistant.py` (the chatbot code as a module) |
+| `data/` | The harmonised dataset (Nguyen 2026, CC BY 4.0) and `ATTRIBUTION.md` |
+| `requirements.txt` | Package versions used to run the notebooks |
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+jupyter lab                      # run FinalProject_ML.ipynb first (it writes corrosion_model.joblib), then FinalProject_Chatbot.ipynb
+cd app && pip install -r requirements.txt gradio && python app.py   # the app, at http://127.0.0.1:7860
+```
+
+The app uses `corrosion_model.joblib` from the repository root (or downloads it from Hugging Face) and downloads Qwen3-0.6B on first start, unless `QWEN_DIR` points to a local copy. On a remote server such as TACC's JupyterHub, `GRADIO_SHARE=1` makes Gradio print a temporary public link for a demo:
+
+```bash
+cd app
+HF_HOME=~/work/ls6/.hf-cache QWEN_DIR=~/work/ls6/Qwen3-0.6B GRADIO_SHARE=1 python app.py
+```
+
+The chatbot notebook downloads Qwen3-0.6B (about 1.5 GB) and calls the Open-Meteo geocoding and ERA5 archive APIs. Everything ran on a CPU-only JupyterLab server at TACC (3 cores, 16 GB RAM).
+
+## Data and citation
+
+The harmonised dataset is by T.-T. Nguyen (BRIDGE Research Group, University of Transport Ho Chi Minh City): [Mendeley Data, ysr7wy3y7z](https://data.mendeley.com/datasets/ysr7wy3y7z/1), CC BY 4.0. The exposure values come from the published programmes and studies listed in `data/ATTRIBUTION.md`, which must be cited together with the dataset. We did not collect any of these records; our contribution is the evaluation design and the assistant.
+
+## License
+
+Code (notebooks and `app/`): MIT, see `LICENSE`. Data in `data/`: CC BY 4.0, by their authors. The model file is derived from those data and is shared under CC BY 4.0.
+
+## Author
+
+Allan Josué González Villalobos, Universidad de Costa Rica. Built with the course's AI-collaborator workflow (Claude) on TACC's Cyclone JupyterHub.

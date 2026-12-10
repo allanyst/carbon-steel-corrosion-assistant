@@ -1,0 +1,101 @@
+region,source,reason
+Asia,"Liu L. et al. (2024) Metals 14(6):674, doi:10.3390/met14060674","45# steel, 7-90 days only."
+Asia,"Bunphot A. et al. (2025) J. Met. Mater. Miner. 35(1):e2115, doi:10.55713/jmmm.v35i1.2115 - hot-dip galvanized only (mentions a 19-station Thai programme 2021-22 incl. carbon steel reported in a thesis",LEAD).
+Asia,"Zafar F. et al. (2023) npj Mater. Degrad. 7:37, doi:10.1038/s41529-023-00353-6","Karachi, main tables are 2nd year; SI Table 2 gives only 'maximum' rates for year 1. Not a 12-month value."
+Asia,"Zafar F. et al. (2020) Mater. Corros. 71(12):2052-2069, doi:10.1002/maco.202011872",galvanized steel (same sites; useful env table only).
+Asia,Jamil I. et al. (2018) Mater. Corros. 69(12):1870-1878 doi:10.1002/maco.201810208 and (2020) doi:10.1002/maco.202011679,electrogalvanized steel.
+Asia,Li Y. et al. (2022) Front. Mater. 9:1084324 doi:10.3389/fmats.2022.1084324,"State Grid 2040-site Q235 1-yr data, aggregated only, data not available."
+Asia,Men C. et al. (2022) Environ. Sci. Pollut. Res. 29:25234 doi:10.1007/s11356-021-17585-1,national model; only national averages (~30 um/a).
+Asia,Yang B. et al. (2018) J. BUAA doi:10.13700/j.bh.1001-5965.2017.0638,"MIV factor weights, no site table."
+Asia,SCUT J. 2018 46(7):39 doi:10.3969/j.issn.1000-565X.2018.07.006,"Guangdong corrosivity categories only, no numbers in abstract."
+Asia,Atmospheric corrosion of Q235 in Chengdu (PMC7061111; Materials 2020),"T = 16.6 C, below the warm-climate criterion."
+Asia,Liu (PMC12113476) Materials 18:2299 doi:10.3390/ma18102299,Qionghai Q235 12-mo coupons but no numeric mass loss in text.
+Asia,Hao X.-C. et al. (2009) Chin. J. Eng. 31(10):1239 doi:10.13374/j.issn1001-053x.2009.10.011,"Xisha Q235, 3 months only."
+Asia,"Wang X., Qin S. (2023) Mater. Mech. Eng. 47(10):9 doi:10.11973/jxgccl202310002",Haikou 180 days.
+Asia,"Qin S., Wang X. (2025) Mater. Rep. doi:10.11896/cldb.24070041",same group as excluded Qin 2026 JCSR; abstract has no numbers.
+Asia,"jxgccl202106008 (northern Hebei), fsyfh-202406008 (Qingdao splash zone)",cold/temperate or short-term.
+Asia,Zhang T. et al. (2025) Materials 18:3585 doi:10.3390/ma18153585,AZ31 Mg alloy.
+Asia,"Cui Z. et al. (2015) Adv. Mater. Sci. Eng. doi:10.1155/2015/163205 - 2A12 Al alloy at Xisha (useful Xisha env table: T 27 C, RH 77 %, Cl 112.68 mg/m2/d, SO2 <0.1, TOW 2562 h/y, 100 m from sea)",no steel data.
+Asia,Wang Y. et al. (2021) J. Mater. Sci. Technol. 76:41 doi:10.1016/j.jmst.2020.11.021,laboratory CCT.
+Asia,Cai S. et al. (2022) Materials 15:6502 (PMC9504384),accelerated salt spray.
+Asia,Wang M. et al. (2025) JMRT doi:10.1016/j.jmrt.2025.05.189,"ship voyage, not a fixed site."
+Asia,"Chen T. et al. (2026) JMRT doi:10.1016/j.jmrt.2026.04.211 (Sanya Q235, D = 6.9 t^0.4) and Materials 19:1189 doi:10.3390/ma19061189 (East China Sea)",not opened beyond abstract; abstract gives no 12-month value. LEAD (JMRT is open access).
+Asia,Priyotomo G. et al. (2020) Indones. J. Chem. 20(5):1032 doi:10.22146/ijc.46755,"Eretan/Ciwaringin, 200 days only."
+Asia,Priyotomo G. et al. (2021) WJST doi:10.48048/wjst.2021.9667,76 days.
+Asia,Priyotomo et al. (2019) Widyariset 5(1):37,"galvanized, short."
+Asia,Zulfri M. et al. (2021) Indones. J. Chem. 21(4):901,"palm-oil mill Aceh, monthly coupons, various shapes, rates in mpy <1 (implausibly low)."
+Asia,"Investigation of corrosion products ... Banda Aceh (Heliyon 2021, doi:10.1016/j.heliyon.2021.e06608, PMC8056242)",medium-carbon steel (0.31 C); max rate 0.024 mpy (~0.6 um/y) implausible; no 12-month table.
+Asia,"Divanka et al. (2020) Univ. Moratuwa MESII - Sri Lanka, 4 months only; Adikari et al. (2013, 2017) Univ. Moratuwa",no full text/numbers.
+Asia,"Bui Van Thao et al. (2010) VNUHCM J. Sci. Technol. Dev. 13(1M):26-34 (Nha Trang, 6 sites)","abstract states C3 first year, no numbers; PDF download returned 404. LEAD."
+Asia,Natesan M. et al. (2006) Corros. Sci. 48:3584 doi:10.1016/j.corsci.2006.02.006 and Natesan et al. (2010) Corrosion,CECRI eprints restricted.
+Asia,Bhattacharjee S. et al. (1993) Corros. Sci. 34:573,NML eprint restricted.
+Asia,"Joseph J. et al. (2024) CORROSION doi:10.5006/4535 (Tamil Nadu, TMT rebar 1 yr)","paywalled, no numbers in abstract."
+Asia,Kumar V.N. et al. (2021) Corrosion doi:10.5006/3787,"India map, model-based."
+Asia,Chen H.-L. et al. (2021) Mater. Chem. Phys. doi:10.1016/j.matchemphys.2020.123971,"site not stated in abstract, no numbers."
+Asia,"Seechurn Y. et al. (2022) Port Louis, Mauritius (doi:10.1016/j.matchemphys.2022.126694; 10.1002/maco.202112871) - 14-month exposure (range 77.6-189.2 g/m2/y over 14 months; not 12-month)","not used; Indian Ocean island, could be a LEAD if 12-month values exist."
+Asia,"Sabir S. et al. (2017) Saudi Arabia, Corros. Eng. Sci. Technol. doi:10.1080/1478422X.2016.1274839","paywalled, no 1-yr numbers in abstract. LEAD (Gulf, hot)."
+Asia,Shafiei E. et al. (2014) Cogent Eng. doi:10.1080/23311916.2014.990751,Iran review (not in target list; not opened).
+Asia,Taiwan IOT/IHMT open data 'Taiwan carbon steel annual corrosion rate' (data.gov.tw dataset 98178; CSV https://www.ihmt.gov.tw/opendata/upload/act/corrosion_fe.csv),"~90 stations x 2021-2025, um/yr. Saved raw as taiwan_IOT_carbon_steel_annual_rates_raw.csv. NOT added to the main table because (a) station coordinates, Cl, SO2, T are not in the dataset and (b) the 2023 project report (data.gov.tw 174821, motc.gov.tw PDF) could not be downloaded (connection reset), so I could not confirm that values are fresh 1-year (ISO 9226) exposures. Strong LEAD."
+Asia,Pålsson/Pongsaksawad NSTDA open-archive pages,metadata only.
+Asia,Chico B. et al. (2017) Materials 10:601,ISOCORRAG/ICP/MICAT integration (excluded by rule).
+Asia,"Santa A.C. (2024), Alcantara (2015/2017), Castañeda (2018), Guerra (2018/2026), Arroyo Heredia (2024), Said Ahmed (2024), Jaén (2021)","Latin America/Caribbean, outside region."
+Americas,"Ríos-Rojas J.F. et al. (2017) *Atmósfera* 30:53, Bogotá",Cold site (12–15 °C). Values only in a figure.
+Americas,"Guerra J.C. et al. (2026) *Case Stud. Constr. Mater.* 25:e06546, Crucita, Ecuador (HAL hal-05763772)","Racks were **sheltered** from rain (""wooden racks were sheltered""). Excluded under rule 2. For reference, the Table 9 annual rates are 659–1639 g/m²/y, T = 25 °C."
+Americas,"Guerra-Mera J.C. et al. (2024) *Case Stud. Chem. Environ. Eng.*, Puerto López, Ecuador","OA, but ScienceDirect blocked the fetch (robots). Abstract has no numbers. Probably the same sheltered-rack method as the 2026 paper."
+Americas,"Guerra J.C. et al. (2018) *Mater. Corros.* (Manabí, Ecuador)",Paywalled. Abstract has no numbers.
+Americas,"Castañeda A. et al. (2020) *Rev. CENIC Cienc. Quím.* 51(2):126, Havana refinery","""Exterior"" racks were placed in **roofed areas** (sheltered). Excluded. For reference, Tabla 4 means are 448.69 / 210.06 / 282.17 g/m²·a (AISI 1018, Mar 2014–Feb 2015)."
+Americas,Viña-Rodríguez J. et al. (2021) *Rev. CENIC* 52(2):121,Review or overview. No new site data.
+Americas,"Castañeda A. et al. (2018) *Mater. Corros.*, harbour on a tropical island (Cuba)","Paywalled, abstract only, no numbers."
+Americas,"Valdés C. et al. (2019) RILEM Bookseries, Havana waterfront",Paywalled.
+Americas,"Corvo F. et al. (1997) *Corros. Sci.*, Caribbean (Cuba, Mexico, Venezuela)",Paywalled. Probably overlaps MICAT.
+Americas,"Corvo F. et al. (2007) *Corros. Sci.*, outdoor–indoor, Cuba and Campeche",Paywalled.
+Americas,Veleva L. et al. (1998) *Br. Corros. J.* and *Corros. Rev.* (Yucatán),Paywalled. Abstracts have no numbers.
+Americas,"Jaén J.A. et al. (2015) *Tecnociencia* 17(2):73, Panama compendium","Opened. It is a review of short-term kinetics and corrosion products, with no tabulated one-year values."
+Americas,"Jaén J.A. et al. (2012) *Int. J. Corros.* 162729, Panama",The Hindawi/Wiley PDF was blocked. Its title says it covers corrosion products. Not read.
+Americas,"Jaén J.A. et al. (2021) *Corros. Eng. Sci. Technol.*, 10-year Panama",Paywalled. Mainly 10-year data.
+Americas,"Kolody M.R. et al. (2012) NTRS 20120003612, KSC 20-year lifecycle","Table 1 gives carbon-steel ""calibrating specimens"" (KSC 1070 µm/yr, Galeta Point 686, Limón Bay 61, Daytona 295, Brazos River 94). The **exposure duration is not stated**, so they were excluded. They could be traced to the original source (likely LaQue/ASTM)."
+Americas,"Tejero-Rivas M.C. et al. (2015) *Ing. Invest. Tecnol.* 16(2):197, Villahermosa",Six months of CLIMAT wire-on-bolt exposure. Rejected.
+Americas,"Gallardo-Castán E. et al. (2023) *J. Mex. Chem. Soc.* 67(4), Tuxpan",CLIMAT seasonal indices and LPR/EIS. No one-year mass loss of a plate. Rejected.
+Americas,"Ramírez-Reyes J.L. et al. (2012) *Atmósfera* 25(4):397, Orizaba","Downloaded but not checked in detail. Orizaba is at about 1200 m, cooler than 20 °C, and the study is mainly CLIMAT. A low-priority follow-up."
+Americas,"Leite A. et al. (2018) INTERCORR2018_215 and Pereira U. et al. INTERCORR2018_216, Pecém thermal power plant (CE)",Only 240 d (8 months) of exposure. Rejected.
+Americas,"Montenegro I.N.S. et al. (2010) INTERCORR2010_167, COFECO","Four one-year exposures reported only as % mass loss (55.14, 66.74, 64.4, 73.05 %/yr). Specimen thickness is not given, so they cannot be converted. Not included."
+Americas,Montenegro I.N.S. et al. (2010) INTERCORR2010_224,Pollutant and classification tables only.
+Americas,"Correa E., Botero C. et al. (2007) *Scientia et Technica* 36:7, 21 Colombian sites",Only 8 months of exposure. Rejected.
+Americas,Restrepo A.H. et al. (2007) *Scientia et Technica* 36:537 (GIS),Methods paper. No one-year steel values.
+Americas,"Vera R. et al. (2012) *Rev. Construcción* 11(2):61, Chile map",Chile is outside the target region and mostly below 20 °C.
+Americas,Millano V. et al. (2026) *Bol. ANIH* 70 (Venezuela coast forum),Forum summary. No primary one-year data.
+Americas,"Elsner C.I. (sedici, Argentina)",Review. Outside the region.
+Americas,Moreno E.I. et al. (2009) *Ingeniería* (UADY) 13-3,"Reinforced concrete, not bare steel."
+Americas,ECS abstracts (Tiwari & Hihara; Schindelholz et al.),Al MMC and laboratory work. Not relevant.
+Americas,"Revista Técnica Fac. Ing. Univ. Zulia (2010), Venezuela",The DOAJ page failed to load. Not read.
+Americas,Chico B. et al. (2017) *Materials* 10:601,ISOCORRAG/ICP/MICAT integration. Excluded by rule.
+Africa/Middle East/Oceania,"Shafiei E. et al. (2014), A brief review on the atmospheric corrosion of mild steel in Iran, Cogent Engineering, DOI 10.1080/23311916.2014.990751","Gold OA, but tandfonline returned 403 / Cloudflare to both curl and WebFetch. Three Iranian sites, probably Abadan and Tehran plus one more. Worth retrying from a browser."
+Africa/Middle East/Oceania,"Sabir S. et al. (2017), Corros. Eng. Sci. Technol., DOI 10.1080/1478422x.2016.1274839","The abstract gives only ranges (Cl 63-704, SO2 6.851-10.887 mg/m2/d) over a 7-year programme. There are no per-site 1-year steel values."
+Africa/Middle East/Oceania,"Zafar F. et al. (2023), npj Mater. Degrad. 7:37, DOI 10.1038/s41529-023-00353-6","Karachi is outside the region and only 2nd-year data are given. It quotes Syed's Khobar 42.79, Jubail 36.69 and Khafji 36.82 µm/y, but does not say these are first-year values, so they were not used."
+Africa/Middle East/Oceania,"Shalaby H. et al. (2006), Materials Performance, DOI 10.5006/mp2006_45_12-54 (85 sites in Kuwait)",6-year exposures. Paywalled.
+Africa/Middle East/Oceania,"AMPP 07342, Atmospheric corrosion mapping of Kuwait",Paywalled.
+Africa/Middle East/Oceania,"Allam I. et al. (1991), Corros. Sci., DOI 10.1016/0010-938X(91)90123-7",Surface analysis only. No rates in the abstract.
+Africa/Middle East/Oceania,"Ahmad Z., Allam I.M., Abdul Aleem B.J. (2000), Anti-Corros. Methods Mater., DOI 10.1108/00035590010344312 (Dhahran)",No numbers in the abstract. Paywalled.
+Africa/Middle East/Oceania,"Saricimen H. et al. (2010), J. Mater. Eng. Perform., DOI 10.1007/s11665-009-9565-9 (Jubail, KMTS)",15-month exposure. Paywalled.
+Africa/Middle East/Oceania,"Kahraman R. (2002), 6th Saudi Engineering Conference, P057 (https://faculty.kfupm.edu.sa/ee/sbaiyat/events/sec2002/vol5/P057.pdf)","Maximum exposure 180 days, single Dhahran site."
+Africa/Middle East/Oceania,"Kahraman et al. (2016), Emerald ACMM-09-2014-1427 (qspace 10576/22832); QU qspace 10576/13205; Malaibari (2004) KFUPM thesis (drepo.sdl.edu.sa)","Inhibitor studies: 2-6 months, no 1-year bare-steel values."
+Africa/Middle East/Oceania,"Abdullah A.M., Sliem M.H., Mohamed A.M. (2017), ECS MA2017-02 (Qatar, 7 stations)",904L stainless steel only. The Qatar University programme probably has unpublished carbon-steel data.
+Africa/Middle East/Oceania,"Ohara S. (2026), sciforum 32536",Re-analysis of DRFs using ISOCORRAG and other data. Not in the region.
+Africa/Middle East/Oceania,"Ahmadi A. (2009), Climatic map of atmospheric corrosion of Iran, Sharif MSc thesis",Estimates from climate similarity. No coupon data.
+Africa/Middle East/Oceania,"Okafor P. et al. (2010), Atmospheric corrosion of mild steel in the Niger Delta region of Nigeria, Part 1: Calabar, Global J. Environ. Sci. 8(1), DOI 10.4314/gjes.v8i1.50819","12-month exposure. The AJOL page and PDF returned empty to curl and WebFetch. The abstract (OpenAlex) gives only air-quality data (SO2 < 0.380 ppm, SPM 113-630 µg/m3) and no corrosion rate. **Worth retrieving.**"
+Africa/Middle East/Oceania,"Ma G.-H. et al. (2018), Kaduna metropolis, IJME, DOI 10.14445/23488360/ijme-v5i11p102",36-month exposure only (0.007-0.092 mm/yr).
+Africa/Middle East/Oceania,"Adebiyi K.A. et al. (2003), laujet 285","Laboratory fumes and solutions, 90 days."
+Africa/Middle East/Oceania,"Okuma S.O. et al. (2020), IJEAST","Immersion media, 45 days."
+Africa/Middle East/Oceania,"Abd-Elmomen S.S. (2015), J. Petroleum & Mining Eng. 17(1):75-79, DOI 10.21608/jpme.2015.43698 (X52, 3 Egyptian sites, up to 12 months)",EKB site reset the connection. The abstract has no numbers.
+Africa/Middle East/Oceania,"Gassama D. (2016), PhD thesis, UCAD Dakar (dicames 20.500.12177/13050)",Laboratory humidity chamber only.
+Africa/Middle East/Oceania,"Seechurn Y., Wharton J.A., Surnam B.Y. (c.2024-25), Geo-mapping atmospheric corrosion in Mauritius, CEST manuscript CES-24-0098.R1 (https://eprints.soton.ac.uk/496870/)",Rates are 2-year only. The roughly 1-year (0.94-1.07 y) values are raw mass losses in g with no stated exposed area. Mauritius is also outside the country list.
+Africa/Middle East/Oceania,"Seechurn Y. et al. (2022), Mater. Chem. Phys. (Port Louis)",14-month exposure.
+Africa/Middle East/Oceania,"Surnam B.Y. (2025), Surf. Interface Anal.",13 months.
+Africa/Middle East/Oceania,"Surnam B.Y. (2015), ACMM 10.1108/ACMM-12-2013-1328","3-year exposure, paywalled."
+Africa/Middle East/Oceania,"Revista Matéria (UFRJ) 3564, Mauritius Raman study",Page behind a login wall.
+Africa/Middle East/Oceania,DTIC ADA064856 (bibliography),Mentions Lagos (Hudson & Stanners 1953) with no values.
+Africa/Middle East/Oceania,"Cole I.S. et al. (2010), Pitting of zinc: tropical five-nation study, Corros. Sci., DOI 10.1016/j.corsci.2009.11.002 (Australian tropical sites with full T/RH/SOx/salinity/TOW)",Paywalled. The abstract has no steel values. **High priority** for Australian 1-year values with environmental data.
+Africa/Middle East/Oceania,"Jeffrey R. et al. (2025), CMD 6(3):44, DOI 10.3390/cmd6030044 (NSW central coast)",T about 18 °C. One severe marine site with up to 5-year exposures. Not opened in detail.
+Africa/Middle East/Oceania,"Paterson D. (1999), Australia-wide corrosivity map","Model-based. The data are for South Australia (475 sites, temperate)."
+Africa/Middle East/Oceania,"Hue N.V., Kwon S.C. (2003), Corrosion of Steel and Zinc in Tropics, J. Surf. Sci. Eng. 36(3)",Vietnam. Outside the region.
+Africa/Middle East/Oceania,"Liu Y.-W. (2020), Spratly Islands, Int. J. Electrochem. Sci.",South China Sea. Outside the region.

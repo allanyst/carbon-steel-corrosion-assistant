@@ -1,0 +1,9 @@
+# Large or local files that must not be committed
+Qwen3-0.6B/
+.hf-cache/
+.cache/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+token
