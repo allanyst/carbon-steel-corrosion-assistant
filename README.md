@@ -4,6 +4,7 @@ Course project for the Costa Rica Big Data School 2026, *From Tokens to Inferenc
 
 - **Try it in your browser:** [Corrosion Assistant on Hugging Face Spaces](https://huggingface.co/spaces/plasmallan/corrosion-assistant). A static page: Qwen3-0.6B runs in the visitor's browser with transformers.js (about 600 MB, downloaded once), so it needs no server.
 - **Model:** [plasmallan/carbon-steel-corrosion-rf](https://huggingface.co/plasmallan/carbon-steel-corrosion-rf) (model card with the full evaluation).
+- **LoRA adapter:** [plasmallan/qwen3-0.6b-corrosion-extractor-lora](https://huggingface.co/plasmallan/qwen3-0.6b-corrosion-extractor-lora), Qwen3-0.6B fine-tuned to turn a site description into the JSON of inputs.
 
 ## The two questions
 
@@ -35,6 +36,16 @@ Course project for the Costa Rica Big Data School 2026, *From Tokens to Inferenc
 
 In the browser version (Qwen3-0.6B quantized to 4 bits, on WebGPU) the same 140 slots gave 92.1 % for Qwen alone (6 invented) and 96.4 % with the guard (0 invented, 1 wrong: "Liberia city" for "Liberia"). Anyone can rerun this test on the Space.
 
+**2b. Fine-tuning instead of examples (LoRA).** The prompt above needs three worked examples (449 tokens). A LoRA adapter (rank 16, 1.67 % of the weights) trained for 79 min on 3 CPU cores with 400 synthetic messages, half in Spanish, does better with a one-sentence instruction (123 tokens):
+
+| Same 140 slots | correct alone | invented alone | correct + guard | invented + guard |
+|---|---|---|---|---|
+| A. Base + 3 worked examples | 90.7 % | 9 | 97.1 % | 0 |
+| B. Base + one-sentence instruction | 70.7 % | 21 | 85.0 % | 1 |
+| **C. LoRA + one-sentence instruction** | **98.6 %** | **0** | **98.6 %** | **0** |
+
+Without examples the base model reads the numbers but breaks the format (it returns "Warehouse in an industrial park in Heredia" as the location), and that is exactly what the adapter learned. Its two remaining errors are omissions (the environment of "Rural school" and "Factory roof"), the safe kind of error. The guard stays in the app: it removed nothing from the adapter's answers here, but it is what guarantees that no value is invented. The browser app still uses the base model with examples; running the adapter there would need it merged and converted to ONNX.
+
 Missing inputs are filled by documented rules (ERA5 climate at the place, the nearest measured site, ISO 9223 pollution levels), each with a range and a source, and the answer gives both the model and the formula, a likely (50 %) and a wide (90 %) range, and what to measure (ISO 9225) to narrow it.
 
 ## Repository map
@@ -43,6 +54,8 @@ Missing inputs are filled by documented rules (ERA5 climate at the place, the ne
 |---|---|
 | `FinalProject_ML.ipynb` | Data checks, ISO 9223 baseline, site-grouped CV, independent test, error by class, conformal intervals, Costa Rica case, export of `corrosion_model.joblib` |
 | `FinalProject_Chatbot.ipynb` | Qwen3-0.6B extraction, guard, gap filling, prediction with scenarios, fact sheet, evaluation on 20 messages |
+| `FinalProject_LoRA.ipynb` | LoRA fine-tuning of Qwen3-0.6B for the extraction (synthetic data, CPU training, evaluation A/B/C, publication of the adapter) |
+| `lora/` | `make_dataset.py` (the synthetic message generator), `lora_train.py` (the training script, run in the background) and the generated `train.jsonl` / `val.jsonl` |
 | `corrosion_model.joblib` | The exported model, margins and measured-site table (also on Hugging Face) |
 | `web/` | The static app published on Hugging Face Spaces: `index.html`, `app.js` (transformers.js), `logic.js` (a line-by-line JavaScript port of the chatbot code, with identical outputs on 22 test cases) and `data/` (the random forest exported to JSON, checked against scikit-learn on 200 inputs) |
 | `app/` | The same assistant as a Gradio app (`app.py` and `corrosion_assistant.py`); Gradio Spaces need a PRO subscription, so it runs locally or on a JupyterHub server |
@@ -53,7 +66,7 @@ Missing inputs are filled by documented rules (ERA5 climate at the place, the ne
 
 ```bash
 pip install -r requirements.txt
-jupyter lab                      # run FinalProject_ML.ipynb first (it writes corrosion_model.joblib), then FinalProject_Chatbot.ipynb
+jupyter lab                      # run FinalProject_ML.ipynb first (it writes corrosion_model.joblib), then FinalProject_Chatbot.ipynb, then FinalProject_LoRA.ipynb (needs peft)
 cd web && python -m http.server 8000   # the static app, at http://localhost:8000 (Chrome, Edge or Brave)
 cd app && pip install -r requirements.txt gradio && python app.py   # the Gradio app, at http://127.0.0.1:7860
 ```
@@ -65,7 +78,7 @@ cd app
 HF_HOME=~/work/ls6/.hf-cache QWEN_DIR=~/work/ls6/Qwen3-0.6B GRADIO_SHARE=1 python app.py
 ```
 
-The chatbot notebook downloads Qwen3-0.6B (about 1.5 GB) and calls the Open-Meteo geocoding and ERA5 archive APIs. Everything ran on a CPU-only JupyterLab server at TACC (3 cores, 16 GB RAM).
+The chatbot notebook downloads Qwen3-0.6B (about 1.5 GB) and calls the Open-Meteo geocoding and ERA5 archive APIs. Everything ran on a CPU-only JupyterLab server at TACC (3 cores, 10 GB memory limit). The LoRA training fits in that limit only with the two memory savings described in its notebook (logits only at the answer positions, gradient checkpointing).
 
 ## Data and citation
 
@@ -73,7 +86,7 @@ The harmonised dataset is by T.-T. Nguyen (BRIDGE Research Group, University of 
 
 ## License
 
-Code (notebooks, `app/` and `web/`): MIT, see `LICENSE`. Data in `data/`: CC BY 4.0, by their authors. The model file and `web/data/` are derived from those data and are shared under CC BY 4.0.
+Code (notebooks, `app/`, `web/` and `lora/`): MIT, see `LICENSE`. The LoRA adapter on Hugging Face: Apache 2.0, like Qwen3. Data in `data/`: CC BY 4.0, by their authors. The model file and `web/data/` are derived from those data and are shared under CC BY 4.0.
 
 ## Author
 
